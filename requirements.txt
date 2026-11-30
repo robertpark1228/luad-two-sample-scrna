@@ -1,0 +1,9 @@
+# Core Python packages verified on the prepared server.
+# Full transitive environment will be exported after execution.
+snakemake==9.13.7
+scanpy==1.12.4
+anndata==0.13.4
+igraph
+leidenalg
+scikit-image
+# R and Matrix are required separately for RDS import.

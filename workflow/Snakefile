@@ -1,0 +1,26 @@
+from pathlib import Path
+import sys
+
+SCRIPTS = Path(workflow.basedir) / 'scripts'
+PYTHON = config.get('python', sys.executable)
+RSCRIPT = config.get('rscript', 'Rscript')
+
+rule all:
+    input: 'report/analysis_summary.json', 'objects/analyzed.h5ad', 'report/manuscript_draft.md'
+
+rule download:
+    output: 'source/download_manifest.json'
+    threads: 1
+    shell: '{PYTHON:q} {SCRIPTS}/download.py --out source'
+
+rule subset:
+    input: 'source/download_manifest.json'
+    output: 'input/matrix.mtx', 'input/cells.tsv', 'input/genes.tsv'
+    threads: 1
+    shell: '{RSCRIPT:q} {SCRIPTS}/subset.R source input'
+
+rule analyze:
+    input: 'input/matrix.mtx', 'input/cells.tsv', 'input/genes.tsv'
+    output: 'report/analysis_summary.json', 'objects/analyzed.h5ad', 'report/manuscript_draft.md'
+    threads: 8
+    shell: 'OMP_NUM_THREADS={threads} OPENBLAS_NUM_THREADS={threads} NUMBA_NUM_THREADS={threads} {PYTHON:q} {SCRIPTS}/analyze.py --input input --output .'

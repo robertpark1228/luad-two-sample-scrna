@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.snakemake/
+results/
+source/
+input/
+objects/
+*.rds
+*.rds.gz
+*.h5ad
+*.mtx
+*.zip
+config.local.json
+provenance/
+local_handoff/

@@ -1,0 +1,4 @@
+{
+  "python": "/absolute/path/to/environment/bin/python",
+  "rscript": "/absolute/path/to/Rscript"
+}
