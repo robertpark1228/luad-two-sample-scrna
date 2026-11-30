@@ -1,0 +1,3 @@
+sample,donor,input_cells,analyzed_cells,excluded_core_qc,median_genes,median_umis,median_mito_percent,doublet_flags
+LUNG_T06,P0006,3426,3426,0,1194.5,3837.5,3.71789885,1
+LUNG_T08,P0008,3765,3765,0,1082.0,3479.0,3.6007829,35

@@ -1,9 +1,17 @@
 # Two-sample lung adenocarcinoma single-cell reanalysis
 
-**Status: workflow prepared; analysis not yet executed.** NGS Analysis Workbench
-0.2.18 on Windows currently converts Linux SSH paths to Windows paths during
-readiness checks. No expression results, figures, or biological conclusions are
-claimed in this initial repository version.
+**Status: completed and reviewed on 2026-11-30.** NGS Analysis Workbench
+executed this native Snakemake workflow on an SSH server. The final recovery
+attempt completed with exit code 0 after two source-format fixes.
+
+All 7,191 selected cells passed the core-QC recheck. The analysis includes
+29,634 genes, 14 Leiden clusters and eight published broad cell types.
+T-cell fractions were 43.8% and 55.9% in LUNG_T06 and LUNG_T08, respectively.
+These are descriptive observations from two patients.
+
+See the [reviewed manuscript](publication/report/manuscript_reviewed.md),
+[result review](publication/report/result_review.md),
+[figures](publication/figures), and [tables](publication/tables).
 
 This project implements a descriptive reanalysis of two public primary lung
 adenocarcinoma specimens from [GSE131907](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131907).
@@ -13,8 +21,8 @@ adenocarcinoma specimens from [GSE131907](https://www.ncbi.nlm.nih.gov/geo/query
 | LUNG_T06 | GSM3827125 | P0006 | 3,426 |
 | LUNG_T08 | GSM3827126 | P0008 | 3,765 |
 
-These counts were verified against the deposited cell annotation and feature
-summary. They are input metadata, not results produced by this workflow.
+These counts were verified against deposited annotations and the feature
+summary, then confirmed by exact-ID extraction from the source count matrix.
 
 ## Pipeline
 
@@ -37,10 +45,10 @@ Copy `config.example.json` and adjust executable paths to an existing environmen
 The requested execution route is NGS Analysis Workbench: register the SSH target,
 save this native Snakemake workflow, inspect runtime, check readiness, create an
 immutable plan, then invoke its native execution approval. A direct Snakemake
-command is documented for reproducibility but has not been used to bypass the
-blocked Workbench execution in this project.
+command is documented for reproducibility. All three attempts were launched
+through native Workbench plans and execution approval.
 
-## Expected outputs (not yet generated)
+## Outputs
 
 `objects/`: raw count audit and analyzed AnnData.
 `tables/`: cell QC, composition, markers, cluster-label concordance and pseudobulk.
@@ -49,6 +57,12 @@ blocked Workbench execution in this project.
 `provenance/`: versions, original source identifiers and file checksums.
 
 Large public matrices are downloaded from GEO rather than committed to Git.
+The public publication folder contains figures, derived tables, provenance and
+English manuscript materials. Large cell-level matrices and AnnData objects
+are retained in the local result package and can be regenerated with the pipeline.
+All 16 pseudobulk groups were verified against raw counts; 40,704,194 UMIs were
+conserved exactly. See the [data dictionary](docs/data_dictionary.md) and
+[references](docs/references.md) for output semantics and attribution.
 No private research files, server credentials or personal server addresses belong
 in this public repository. Source data remain subject to their original terms.
 

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "GSE131907_Lung_Cancer_raw_UMI_matrix.rds.gz",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131907/suppl/GSE131907_Lung_Cancer_raw_UMI_matrix.rds.gz",
+    "bytes": 633500069,
+    "sha256": "9cabf08710b871de6395850d74450d7a2fd76d67aee5bb81115925b5aa84e242",
+    "retrieved_utc": "2026-11-30T05:31:07.509005+00:00",
+    "checksum_status": "Computed after retrieval; no independent publisher SHA-256 supplied"
+  },
+  {
+    "file": "GSE131907_Lung_Cancer_cell_annotation.txt.gz",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131907/suppl/GSE131907_Lung_Cancer_cell_annotation.txt.gz",
+    "bytes": 1886187,
+    "sha256": "9d017652a31a489c1f62cacc436936d48a5b07bb554fc0dbe602da7474532205",
+    "retrieved_utc": "2026-11-30T05:31:07.517890+00:00",
+    "checksum_status": "Computed after retrieval; no independent publisher SHA-256 supplied"
+  },
+  {
+    "file": "GSE131907_Lung_Cancer_Feature_Summary.xlsx",
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131907/suppl/GSE131907_Lung_Cancer_Feature_Summary.xlsx",
+    "bytes": 19500,
+    "sha256": "27bec6d22d2658e5cccab2bdd463e7b4e4ba342f795bdeb07fdb3f68084ff8e4",
+    "retrieved_utc": "2026-11-30T05:31:07.518295+00:00",
+    "checksum_status": "Computed after retrieval; no independent publisher SHA-256 supplied"
+  }
+]

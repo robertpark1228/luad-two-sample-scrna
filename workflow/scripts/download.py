@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import time
 import urllib.request
 from datetime import datetime, timezone
@@ -15,10 +16,24 @@ FILES = ['GSE131907_Lung_Cancer_raw_UMI_matrix.rds.gz',
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument('--out', required=True)
-    out = Path(p.parse_args().out); out.mkdir(parents=True, exist_ok=True)
+    p.add_argument('--cache', default='', nargs='?', const='')
+    args = p.parse_args()
+    out = Path(args.out); out.mkdir(parents=True, exist_ok=True)
+    cached = {}
+    if args.cache:
+        cached = {r['file']: r for r in json.loads((Path(args.cache)/'download_manifest.json').read_text())}
     records = []
     for name in FILES:
         dest = out / name
+        if not dest.exists() and name in cached:
+            old = Path(args.cache)/name
+            record = cached[name]
+            with old.open('rb') as stream:
+                digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+            if old.stat().st_size != record['bytes'] or digest != record['sha256'] or record['url'] != BASE+name:
+                raise ValueError(f'Cached source validation failed: {name}')
+            shutil.copyfile(old, str(dest)+'.part')
+            os.replace(str(dest)+'.part', dest)
         if not dest.exists():
             for attempt in range(4):
                 try:

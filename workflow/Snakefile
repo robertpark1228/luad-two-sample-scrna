@@ -4,6 +4,7 @@ import sys
 SCRIPTS = Path(workflow.basedir) / 'scripts'
 PYTHON = config.get('python', sys.executable)
 RSCRIPT = config.get('rscript', 'Rscript')
+CACHE = config.get('source_cache', '')
 
 rule all:
     input: 'report/analysis_summary.json', 'objects/analyzed.h5ad', 'report/manuscript_draft.md'
@@ -11,7 +12,7 @@ rule all:
 rule download:
     output: 'source/download_manifest.json'
     threads: 1
-    shell: '{PYTHON:q} {SCRIPTS}/download.py --out source'
+    shell: '{PYTHON:q} {SCRIPTS}/download.py --out source --cache {CACHE:q}'
 
 rule subset:
     input: 'source/download_manifest.json'

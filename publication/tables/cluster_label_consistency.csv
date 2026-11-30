@@ -1,0 +1,15 @@
+leiden,dominant_author_label,purity,n_cells
+0,Myeloid cells,0.991869918699187,861
+1,Epithelial cells,0.8815165876777251,211
+2,T lymphocytes,0.9958677685950413,1210
+3,T lymphocytes,1.0,176
+4,T lymphocytes,0.6944444444444444,180
+5,B lymphocytes,0.9195402298850575,174
+6,B lymphocytes,0.944,125
+7,B lymphocytes,0.9975767366720517,1238
+8,Fibroblasts,1.0,643
+9,Fibroblasts,1.0,41
+10,Endothelial cells,1.0,67
+11,MAST cells,1.0,185
+12,T lymphocytes,0.9955874241588527,1813
+13,T lymphocytes,1.0,267

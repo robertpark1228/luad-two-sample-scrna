@@ -1,0 +1,17 @@
+sample,author_cell_type,n_cells
+LUNG_T06,B lymphocytes,521
+LUNG_T06,Endothelial cells,54
+LUNG_T06,Epithelial cells,145
+LUNG_T06,Fibroblasts,485
+LUNG_T06,MAST cells,94
+LUNG_T06,Myeloid cells,588
+LUNG_T06,NK cells,40
+LUNG_T06,T lymphocytes,1499
+LUNG_T08,B lymphocytes,1014
+LUNG_T08,Endothelial cells,14
+LUNG_T08,Epithelial cells,42
+LUNG_T08,Fibroblasts,206
+LUNG_T08,MAST cells,91
+LUNG_T08,Myeloid cells,270
+LUNG_T08,NK cells,22
+LUNG_T08,T lymphocytes,2106

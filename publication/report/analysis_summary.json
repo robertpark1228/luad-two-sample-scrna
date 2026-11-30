@@ -1,0 +1,57 @@
+{
+  "accession": "GSE131907",
+  "n_patients": 2,
+  "input_cells": 7191,
+  "input_genes": 29634,
+  "analyzed_cells": 7191,
+  "n_clusters": 14,
+  "n_author_cell_types": 8,
+  "sample_qc": [
+    {
+      "sample": "LUNG_T06",
+      "donor": "P0006",
+      "input_cells": 3426,
+      "analyzed_cells": 3426,
+      "excluded_core_qc": 0,
+      "median_genes": 1194.5,
+      "median_umis": 3837.5,
+      "median_mito_percent": 3.71789885,
+      "doublet_flags": 1
+    },
+    {
+      "sample": "LUNG_T08",
+      "donor": "P0008",
+      "input_cells": 3765,
+      "analyzed_cells": 3765,
+      "excluded_core_qc": 0,
+      "median_genes": 1082.0,
+      "median_umis": 3479.0,
+      "median_mito_percent": 3.6007829,
+      "doublet_flags": 35
+    }
+  ],
+  "doublet_assessment": {
+    "LUNG_T06": {
+      "status": "scored; flags retained, not excluded",
+      "n_flagged": 1,
+      "expected_rate_assumption": 0.06
+    },
+    "LUNG_T08": {
+      "status": "scored; flags retained, not excluded",
+      "n_flagged": 35,
+      "expected_rate_assumption": 0.06
+    }
+  },
+  "annotation_cluster_ARI": 0.5294530707818731,
+  "seed": 42,
+  "differential_testing": "Not performed; inadequate independent biological replication for a group contrast",
+  "ambient_RNA": "Not corrected; empty-droplet matrix unavailable",
+  "batch_correction": "None; patient biology confounded with technical variation",
+  "validation": {
+    "integer_nonnegative_counts": true,
+    "cell_id_matching": true,
+    "finite_embedding": true,
+    "pseudobulk_sum_preserved": true,
+    "composition_sums_to_one": true
+  }
+}

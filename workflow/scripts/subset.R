@@ -6,7 +6,17 @@ meta <- read.delim(gzfile(file.path(src, 'GSE131907_Lung_Cancer_cell_annotation.
 meta <- meta[meta$Sample %in% c('LUNG_T06','LUNG_T08'), ]
 stopifnot(nrow(meta)==7191, !anyDuplicated(meta$Index))
 message('Reading public UMI matrix')
-x <- readRDS(gzfile(file.path(src,'GSE131907_Lung_Cancer_raw_UMI_matrix.rds.gz')))
+rds_path <- file.path(src,'GSE131907_Lung_Cancer_raw_UMI_matrix.rds.gz')
+probe <- gzfile(rds_path, 'rb')
+magic <- readBin(probe, 'raw', n=2)
+close(probe)
+con <- gzfile(rds_path, 'rb')
+if (identical(magic, as.raw(c(0x1f, 0x8b)))) {
+    message('Detected gzip-compressed RDS inside outer GEO gzip archive')
+    con <- gzcon(con)
+}
+x <- readRDS(con)
+close(con)
 message('Source class: ', paste(class(x),collapse=','), '; dimensions: ', paste(dim(x),collapse=' x '))
 if (all(meta$Index %in% colnames(x))) {
     x <- x[,meta$Index,drop=FALSE]
@@ -14,6 +24,7 @@ if (all(meta$Index %in% colnames(x))) {
     x <- t(x[meta$Index,,drop=FALSE])
 } else stop('Cell identifiers do not match; refusing positional alignment')
 stopifnot(identical(colnames(x),meta$Index), ncol(x)==7191)
+if (is.data.frame(x)) x <- as.matrix(x)
 x <- as(x,'dgCMatrix')
 stopifnot(all(is.finite(x@x)), all(x@x>=0), all(x@x==round(x@x)))
 writeMM(x,file.path(dst,'matrix.mtx'))

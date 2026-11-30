@@ -1,43 +1,33 @@
 # Execution status
 
-Prepared on 2026-11-30 (Asia/Seoul).
+Completed and reviewed on 2026-11-30 (Asia/Seoul).
 
-- Scientific design and public sample metadata verified.
-- SSH connectivity, memory/disk availability, R/Matrix and Python analysis imports verified.
-- Snakemake 9.13.7 installed in a dedicated user environment, reusing existing
-  scientific packages; Scanpy 1.12.4 and AnnData 0.13.4 imported successfully.
-- Native Snakemake workflow registered in NGS Analysis Workbench.
-- Python source compilation passed.
-- Workbench readiness failed before a plan or run could be created.
-- No raw UMI matrix has been downloaded by the workflow, no analysis was executed,
-  and no result objects or figures have been generated.
+## Final execution
 
-## Observed blocker
+- Engine: Snakemake 9.13.7, eight CPU cores on a Linux SSH target.
+- Route: NGS Analysis Workbench native plan and execution approval.
+- Final run: snakemake-luad-two-sample-20261130-20261130-053056-cc98d0b3.
+- Registry ID: 09aa2951-0e61-4699-83c1-a709be49ca8b.
+- Workflow version: version-d19bb6e880e636cab4ad3e017d2b3020.
+- Workflow SHA-256: 30fb42e3404752cd8ecf6e15f3907fccbfa11f25093fe7c9bbdfd3b6f1b23bd3.
+- Plan: ngs-plan-717752f0f18f8d7c.
+- Plan checksum: sha256:717752f0f18f8d7c5cfe27186498acb3f9184432055fe6243134f3cabe57e047.
+- Completed with exit code 0, 4/4 steps, at 2026-11-30 14:32:58 Asia/Seoul.
 
-On the Windows controller, Workbench 0.2.18 `resolve_run_directory` constructs
-`Path(PurePosixPath(...))` for remote paths. This produces backslashes, which the
-Linux-side validation rejects as a non-absolute path. The remote-input helper has
-the same conversion. The observed failure is in readiness, not a scientific failure.
+## Recovery history
 
-A compatibility fix should preserve `PurePosixPath` for SSH run/input paths and
-keep preparation joins and comparisons in that same flavor. Reconnecting the
-plugin is necessary to load changed Python modules. Approval, checksum validation,
-symlink validation, and execution gates must remain intact.
+Initial readiness was blocked by Windows/SSH path handling and Windows plan storage in Workbench 0.2.18. Narrow local compatibility fixes preserved POSIX remote paths and used a Windows-compatible temporary-file permission call. Approval, checksum validation and immutable registration remained intact.
 
-A narrow local fix has now been applied with backups. Fresh-process checks passed
-for POSIX preservation, invalid-path rejection, generated configuration matching,
-and read-only SSH directory validation. The live plugin still needs reconnection;
-these compatibility checks are not an analysis execution or completed result.
+Attempt 1 downloaded the sources but failed because the GEO gzip archive contains another gzip stream. Attempt 2 handled nested compression and loaded the 29,634-by-208,506 source data.frame, but failed at direct conversion to a sparse matrix. Attempt 3 converts only the 7,191 selected columns to a matrix before sparse conversion and completed successfully. Failed attempts remain separately recorded and reviewed. First-run lineage: snakemake-luad-two-sample-20261130-20261130-051741-9f49e393.
 
-## Resume checklist
+Cached sources were checked against the first download's exact sizes and SHA-256 fingerprints before copying. Recovery source_manifest.json timestamps represent cache verification/copy time; original_download_manifest.json preserves actual first network retrieval timestamps.
 
-1. Load the Windows/SSH path compatibility fix (or a corrected plugin release).
-2. Refresh target runtime; rerun readiness with the prepared workflow/configuration.
-3. Inspect the complete immutable plan and invoke Workbench native execution approval.
-4. Monitor the resulting durable run ID to a terminal state.
-5. Inspect actual QC, figures, counts, labels, and manuscript text; correct problems
-   through a new version and approved run if needed.
-6. Save the agent-authored result review to Workbench; copy verified results to the PC.
-7. Publish validated result figures/tables and manuscript materials with exact provenance.
+## Verification
 
-No workflow result should be described as completed until these steps are verified.
+Selected cell identifiers and their order match the source subset. Raw counts in the analyzed object match the audit object exactly. Every one of 16 pseudobulk groups matches an independently summed integer count vector; total UMIs equal 40,704,194. Embedding coordinates are finite. The workflow selected 2,000 HVGs and produced 420 descriptive marker entries. Six PDF/PNG figure pairs were visually inspected. All 35 transferred workflow artifacts matched remote SHA-256 checksums.
+
+Both Scrublet assessments succeeded, flagging 1 and 35 cells, retained in analysis. Relevant software versions are public; the full host environment is retained locally. Host PATH dependencies are documented but not platform-locked.
+
+## Scientific scope
+
+Two patients support descriptive reanalysis only. No patient-group differential expression, differential abundance, malignant-cell classification, clinical inference or independent annotation validation was performed.
